@@ -53,8 +53,9 @@ gtm.rs/
 ├── gtm/           Client — TUI (ratatui) + CLI (clap)
 ├── gtm-mpris/     MPRIS D-Bus integration
 ├── release-gen/   Build-time tool for shell completions
-├── docs/          Documentation (manpages, wiki)
-└── scripts/       Build scripts (manpage generation)
+├── docs/          Documentation (manpages)
+├── wiki/          GitHub wiki (own git repository, gitignored)
+├── scripts/       Build scripts (manpage generation)
 ```
 
 ## Key Source Files
