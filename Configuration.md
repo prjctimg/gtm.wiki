@@ -1,6 +1,6 @@
 # Configuration
 
-> [Home](Home.md) · [Architecture](Architecture.md) · [TUI Guide](TUI-Guide.md) · [CLI Reference](CLI-Reference.md) · [IPC Protocol](IPC-Protocol.md) · [Development](Development.md)
+> [[Home]] · [[Architecture]] · [[TUI Guide]] · [[CLI Reference]] · [[IPC Protocol]] · [[Development]]
 
 GTM stores user configuration in `~/.config/gtm/` (or `$XDG_CONFIG_HOME/gtm/`).
 

@@ -1,6 +1,6 @@
 # IPC Protocol
 
-> [Home](Home.md) · [Architecture](Architecture.md) · [TUI Guide](TUI-Guide.md) · [CLI Reference](CLI-Reference.md) · [Configuration](Configuration.md) · [Development](Development.md)
+> [[Home]] · [[Architecture]] · [[TUI Guide]] · [[CLI Reference]] · [[Configuration]] · [[Development]]
 
 GTM communicates with `gtmd` over a Unix domain socket using JSON-line framing.
 

@@ -1,6 +1,6 @@
 # TUI Guide
 
-> [Home](Home.md) · [Architecture](Architecture.md) · [CLI Reference](CLI-Reference.md) · [Configuration](Configuration.md) · [IPC Protocol](IPC-Protocol.md) · [Development](Development.md)
+> [[Home]] · [[Architecture]] · [[CLI Reference]] · [[Configuration]] · [[IPC Protocol]] · [[Development]]
 
 ## Tabs
 

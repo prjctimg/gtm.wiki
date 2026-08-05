@@ -1,6 +1,6 @@
 # GTM — Terminal Music Player
 
-> [Architecture](Architecture.md) · [TUI Guide](TUI-Guide.md) · [CLI Reference](CLI-Reference.md) · [Configuration](Configuration.md) · [IPC Protocol](IPC-Protocol.md) · [Development](Development.md)
+> [[Home]] · [[Architecture]] · [[TUI Guide]] · [[CLI Reference]] · [[Configuration]] · [[IPC Protocol]] · [[Development]]
 
 GTM is a terminal-based music player with a TUI client, a background daemon, and optional MPRIS D-Bus integration. It supports local file playback, YouTube streaming, Spotify, and full library management.
 
@@ -80,9 +80,9 @@ Configuration lives in `~/.config/gtm/`:
 
 ## Documentation
 
-- [Architecture](Architecture.md) — Crate breakdown and data flow
-- [TUI Guide](TUI-Guide.md) — Tab navigation and keybindings
-- [CLI Reference](CLI-Reference.md) — All CLI commands
-- [Configuration](Configuration.md) — Themes and footer presets
-- [IPC Protocol](IPC-Protocol.md) — Daemon communication
-- [Development](Development.md) — Building and contributing
+- [[Architecture]] — Crate breakdown and data flow
+- [[TUI Guide]] — Tab navigation and keybindings
+- [[CLI Reference]] — All CLI commands
+- [[Configuration]] — Themes and footer presets
+- [[IPC Protocol]] — Daemon communication
+- [[Development]] — Building and contributing
