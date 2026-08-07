@@ -50,10 +50,16 @@ gtmd
 
 ## Installation
 
-Install from the [latest release](https://github.com/prjctimg/gtm.rs/releases/latest) with the installer script:
+Install from the [latest release](https://github.com/prjctimg/gtm.rs/releases/latest) with the shared installer script (it will ask which implementation you want):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/prjctimg/gtm.rs/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/prjctimg/gtm.spec/main/install.sh | bash
+```
+
+Or pick the Rust implementation directly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/prjctimg/gtm.spec/main/install.sh | bash -s -- --impl rust
 ```
 
 Or build from source:
