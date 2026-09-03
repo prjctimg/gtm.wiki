@@ -1,8 +1,11 @@
-# GTM — Terminal Music Player
+# gtm — Terminal Music Player
 
 > [[Home]] · [[Architecture]] · [[TUI Guide]] · [[CLI Reference]] · [[Configuration]] · [[IPC Protocol]] · [[Development]]
 
-GTM is a terminal-based music player with a TUI client, a background daemon, and optional MPRIS D-Bus integration. It supports local file playback, YouTube streaming, Spotify, and full library management.
+**gtm** *(goto music)* is a terminal-based music player with a background daemon (`gtmd`) and optional MPRIS D-Bus integration. It supports local file playback, YouTube streaming, Spotify, and full library management.
+
+<!-- TODO: add screenshot -->
+![gtm](/images/gtm.png)
 
 ## Quick Start
 
@@ -10,13 +13,13 @@ GTM is a terminal-based music player with a TUI client, a background daemon, and
 # Build
 cargo build --release
 
-# Run the TUI
+# Run gtm
 ./target/release/gtm
 
 # CLI mode — play a track
 ./target/release/gtm -c play ~/Music/song.flac
 
-# Start the daemon (usually via systemd user service)
+# Start gtmd (usually via systemd user service)
 gtmd
 ```
 
@@ -27,7 +30,7 @@ gtmd
 | **gtm-core** | Shared types, IPC protocol, state machine, `DaemonClient` |
 | **gtm-audio** | Audio playback backend (rodio + symphonia), EQ, reverb, crossfade |
 | **gtmd** | Background daemon — playback, queue, library, IPC, YouTube/Spotify |
-| **gtm** | Client — TUI (ratatui) + CLI (clap) |
+| **gtm** | Client — ratatui + clap |
 | **gtm-mpris** | MPRIS D-Bus integration for desktop media keys |
 
 ## Key Features
@@ -35,7 +38,7 @@ gtmd
 - Full TUI with 3 tabs: Now Playing, Library, Settings
 - 60+ keybindings with vim-style navigation
 - Customizable themes (12 built-in + TOML user themes)
-- Customizable footer presets (left/middle/right layout)
+- Customizable footer presets (left/right layout)
 - Command palette, search, filter mode
 - Queue management with add, remove, reorder, clear
 - Library scanning, playlists, favourites, recent tracks
@@ -69,7 +72,7 @@ git clone https://github.com/prjctimg/gtm.rs
 cd gtm.rs
 cargo build --release
 
-# Run the TUI
+# Run gtm
 ./target/release/gtm
 ```
 
@@ -81,8 +84,30 @@ Configuration lives in `~/.config/gtm/`:
 |------|---------|
 | `~/.config/gtm/themes/` | TOML user themes |
 | `~/.config/gtm/footer.toml` | TOML user footer presets |
-| `$XDG_RUNTIME_DIR/gtm/gtmd.sock` | Daemon IPC socket |
+| `$XDG_RUNTIME_DIR/gtm/gtmd.sock` | gtmd IPC socket |
 | `$XDG_DATA_HOME/gtmd/library.db` | SQLite library database |
+
+For example, drop a theme into `~/.config/gtm/themes/`:
+
+```toml
+name = "My Theme"
+bg = "#1a1b26"
+picker_bg = "#24283b"
+fg = "#c0caf5"
+accent = "#7aa2f7"
+border = "#414868"
+```
+
+Or define a footer preset in `~/.config/gtm/footer.toml`:
+
+```toml
+[[presets]]
+name = "My Preset"
+left = ["Playback", "Volume"]
+right = ["Time", "Backend"]
+```
+
+See [[Configuration]] for the full reference.
 
 ## Documentation
 
@@ -90,5 +115,5 @@ Configuration lives in `~/.config/gtm/`:
 - [[TUI Guide]] — Tab navigation and keybindings
 - [[CLI Reference]] — All CLI commands
 - [[Configuration]] — Themes and footer presets
-- [[IPC Protocol]] — Daemon communication
+- [[IPC Protocol]] — gtmd communication
 - [[Development]] — Building and contributing

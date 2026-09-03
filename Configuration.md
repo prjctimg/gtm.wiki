@@ -2,13 +2,13 @@
 
 > [[Home]] · [[Architecture]] · [[TUI Guide]] · [[CLI Reference]] · [[IPC Protocol]] · [[Development]]
 
-GTM stores user configuration in `~/.config/gtm/` (or `$XDG_CONFIG_HOME/gtm/`).
+gtm stores user configuration in `~/.config/gtm/` (or `$XDG_CONFIG_HOME/gtm/`).
 
 ## Themes
 
 ### Built-in Themes
 
-12 themes are bundled with GTM:
+12 themes are bundled with gtm:
 
 **Dark themes**: Chadrula, One Dark, Tokyo Night, Tokyo Night Storm, Catppuccin Mocha, Gruvbox Dark, Nord, Rose Pine, Everforest, Kanagawa
 
@@ -45,11 +45,14 @@ User themes **replace** built-in themes with the same name. The `light` flag is 
 
 ### Built-in Presets
 
-| Preset | Left | Middle | Right |
-|--------|------|--------|-------|
-| **Default** | Playback, Queue, Repeat, Shuffle, Volume, EqPreset | KeyAction, SleepTimer | Clock |
-| **Minimal** | Playback, EqPreset | KeyAction, SleepTimer | Clock |
-| **Full** | Playback, Title, Volume, Repeat, Shuffle, EqPreset, Progress | KeyAction, SleepTimer | Clock |
+Each preset maps a set of `FooterModule`s to the left and right halves of the
+footer bar.
+
+| Preset | Left | Right |
+|--------|------|-------|
+| **Default** | Playback, Title, Repeat, Shuffle, Volume, EqPreset, KeyAction, Notification, SleepTimer | Queue, Time, Device, System, Backend |
+| **Minimal** | Playback, Volume, KeyAction, SleepTimer | Time, Backend |
+| **Full** | Playback, Title, Repeat, Shuffle, Volume, EqPreset, Progress, KeyAction, SleepTimer | Queue, Time, Device, System, Backend |
 
 ### User Presets (TOML)
 
@@ -58,9 +61,8 @@ Place `~/.config/gtm/footer.toml` to define custom presets. Example:
 ```toml
 [[presets]]
 name = "My Preset"
-left = ["Playback", "Queue", "Volume"]
-middle = ["KeyAction", "SleepTimer"]
-right = ["Clock"]
+left = ["Playback", "Volume"]
+right = ["Time", "Backend"]
 ```
 
 User presets **replace** built-in presets with the same name.

@@ -5,40 +5,40 @@
 ## Crate Dependency Graph
 
 ```mermaid
-graph TD
-    gtm["gtm (TUI + CLI client)"]
-    gtmd["gtmd (background daemon)"]
-    gtm_core["gtm-core (shared types, IPC)"]
-    gtm_audio["gtm-audio (playback backend)"]
-    gtm_mpris["gtm-mpris (MPRIS D-Bus)"]
+flowchart TB
+    gtm["gtm"]
+    gtmd["gtmd"]
+    core["gtm-core"]
+    audio["gtm-audio"]
+    mpris["gtm-mpris"]
 
-    gtm --> gtm_core
-    gtm --> gtm_audio
-    gtmd --> gtm_core
-    gtmd --> gtm_audio
-    gtmd --> gtm_mpris
-    gtm_audio --> gtm_core
+    gtm --> core
+    gtm --> audio
+    gtmd --> core
+    gtmd --> audio
+    gtmd --> mpris
+    audio --> core
 ```
 
 ## Component Diagram
 
 ```mermaid
 flowchart TB
-    subgraph Client ["gtm (client)"]
+    subgraph Client ["gtm"]
         TUI["TUI (ratatui)"]
         CLI["CLI (clap)"]
-        Keymap["Keymap (keybindings)"]
-        Picker["Picker system"]
-        Theme["Theme system"]
-        Footer["Footer system"]
+        Keymap["Keymap"]
+        Picker["Picker"]
+        Theme["Theme"]
+        Footer["Footer"]
     end
 
-    subgraph Daemon ["gtmd (daemon)"]
-        IPC["IPC Listener (tokio)"]
+    subgraph Daemon ["gtmd"]
+        IPC["IPC Listener"]
         Router["Command Router"]
         Player["Audio Player"]
         Queue["Queue Manager"]
-        Library["Library Manager (SQLite)"]
+        Library["Library (SQLite)"]
         YT["YouTube Resolver"]
         SP["Spotify Resolver"]
         Lyrics["Lyrics Fetcher"]
@@ -58,7 +58,7 @@ flowchart TB
     Router --> SP
     Router --> Lyrics
     Router --> Cover
-    Player --> gtm_audio["gtm-audio (rodio + symphonia)"]
+    Player --> audio["gtm-audio"]
 ```
 
 ## IPC Communication Flow
@@ -66,19 +66,19 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     participant User
-    participant gtm as gtm (client)
-    participant gtmd
-    participant Audio as gtm-audio
+    participant C as gtm
+    participant D as gtmd
+    participant A as gtm-audio
 
-    User->>gtm: Press Space (Play/Pause)
-    gtm->>gtmd: JSON command over Unix socket
-    gtmd->>gtmd: Dispatch to command handler
+    User->>C: Press Space (Play/Pause)
+    C->>D: JSON command over Unix socket
+    D->>D: Dispatch to command handler
     alt Playback command
-        gtmd->>Audio: Start/stop audio pipeline
-        Audio-->>gtmd: Status update
+        D->>A: Start/stop audio pipeline
+        A-->>D: Status update
     end
-    gtmd->>gtm: JSON response/event
-    gtm->>User: Update TUI display
+    D->>C: JSON response/event
+    C->>User: Update display
 ```
 
 ## Playback State Machine
@@ -87,68 +87,23 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> Stopped
     Stopped --> Playing : play(path)
-    Playing --> Paused : pause() / play_pause()
-    Paused --> Playing : play() / play_pause() / next() / prev()
-    Playing --> Stopped : stop() / end-of-track
-    Stopped --> Playing : play(path)
+    Playing --> Paused : pause / play_pause
+    Paused --> Playing : play / play_pause
+    Playing --> Stopped : stop / end of track
 ```
 
 ## Theme System
 
+The theme is a flat `AppTheme` of colors plus a `light` flag. Footer presets are
+a named set of `FooterModule`s split into left/right, not a middle column.
+
 ```mermaid
-classDiagram
-    class AppTheme {
-        +Color bg
-        +Color picker_bg
-        +Color fg
-        +Color fg_dim
-        +Color fg_bright
-        +Color accent
-        +Color error
-        +Color warning
-        +Color success
-        +Color selection_fg
-        +Color selection_bg
-        +Color border
-        +Color border_active
-        +Color volume_low
-        +Color volume_medium
-        +Color volume_high
-        +Color sidebar_active_border
-        +volume_color(u8) Color
-    }
+flowchart TB
+    Entry["ThemeEntry: name, light, theme"]
+    Theme["AppTheme: bg, fg, accent, border, ..."]
+    Preset["FooterPreset: name, left[], right[]"]
+    Module["FooterModule enum: Playback, Title, Volume, Repeat, Shuffle, Progress, Queue, KeyAction, Backend, System, Device, EqPreset, SleepTimer, Notification, Time"]
 
-    class ThemeEntry {
-        +Cow~str~ name
-        +bool light
-        +AppTheme theme
-    }
-
-    class FooterPreset {
-        +Cow~str~ name
-        +Vec~FooterModule~ left
-        +Vec~FooterModule~ middle
-        +Vec~FooterModule~ right
-    }
-
-    class FooterModule {
-        <<enum>>
-        Playback
-        Title
-        Volume
-        Repeat
-        Shuffle
-        Progress
-        Queue
-        Clock
-        KeyAction
-        Backend
-        System
-        Device
-        EqPreset
-        SleepTimer
-    }
-
-    ThemeEntry "1" --> "1" AppTheme
-    FooterPreset "1" --> "*" FooterModule
+    Entry --> Theme
+    Preset --> Module
 ```

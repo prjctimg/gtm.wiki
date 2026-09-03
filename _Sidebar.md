@@ -1,4 +1,4 @@
-**GTM Wiki**
+**gtm Wiki**
 
 - [[Home]]
 - [[Architecture]]

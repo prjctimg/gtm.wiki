@@ -2,9 +2,12 @@
 
 > [[Home]] · [[Architecture]] · [[CLI Reference]] · [[Configuration]] · [[IPC Protocol]] · [[Development]]
 
+<!-- TODO: add screenshot -->
+![gtm](/images/gtm-tabs.png)
+
 ## Tabs
 
-GTM has three tabs navigated with **Tab** and **Shift+Tab**:
+gtm has three tabs navigated with **Tab** and **Shift+Tab**:
 
 ### Now Playing (tab 1)
 
@@ -53,24 +56,24 @@ Adjust playback settings and open overlays. Left pane selects a category; right 
 | `?` | Toggle help buffer |
 | `:` | Command palette |
 | `q` | Quit |
-| `Q` | Quit & stop daemon |
+| `Q` | Quit & stop gtmd |
 | `Ctrl+H` | Toggle help bar |
 
 ## Overlays (Alt+key)
 
 | Key | Overlay |
 |-----|---------|
-| `Alt+Q` | Queue picker |
+| `Alt+Q` | Queue |
 | `Alt+Y` | YouTube search |
-| `Alt+F` | Search library |
+| `Alt+/` | Search library |
 | `Alt+A` | About dialog |
 | `Alt+C` | Theme picker |
 | `Alt+E` | Equalizer |
-| `Alt+P` | Command palette |
+| `Alt+P` | Progress style |
+| `Alt+V` | Visualizer preset |
 | `Alt+Z` | Sleep timer |
-| `Alt+X` | Sound effects |
 | `Alt+S` | Spotify search |
-| `Alt+F` | Cycle footer preset |
+| `Alt+N` | Notifications |
 
 ## Help Buffer
 

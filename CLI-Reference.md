@@ -2,7 +2,7 @@
 
 > [[Home]] · [[Architecture]] · [[TUI Guide]] · [[Configuration]] · [[IPC Protocol]] · [[Development]]
 
-Use `gtm -c` or `gtm --cli` to run in CLI mode. Commands are sent to the daemon via IPC and the result is printed to stdout. Use `--json` for machine-readable output.
+Use `gtm -c` or `gtm --cli` to run in CLI mode. Commands are sent to `gtmd` via IPC and the result is printed to stdout. Use `--json` for machine-readable output.
 
 ## Playback
 
@@ -71,16 +71,16 @@ Use `gtm -c` or `gtm --cli` to run in CLI mode. Commands are sent to the daemon 
 
 | Command | Description |
 |---------|-------------|
-| `status` | Show daemon status |
-| `check-health` | Check daemon connectivity and return version info |
-| `ping` | Ping the daemon |
-| `quit` | Shut down the daemon |
+| `status` | Show gtmd status |
+| `check-health` | Check gtmd connectivity and return version info |
+| `ping` | Ping gtmd |
+| `quit` | Shut down gtmd |
 
 ## Options
 
 | Option | Description |
 |--------|-------------|
-| `--socket <path>` / `-s` | Daemon Unix socket path |
+| `--socket <path>` / `-s` | gtmd Unix socket path |
 | `--cli` / `-c` | Run in CLI mode |
 | `--json` / `-j` | Output as JSON (CLI mode only) |
 | `--version` / `-V` | Show version |
